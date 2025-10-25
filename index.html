@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Growth Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="icon" type="image/x-icon" href="dollar2.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Investment Growth Tracker</h1>
+            <p>Plan your path to real estate investing</p>
+        </div>
+
+        <!-- Projection Settings -->
+        <div class="card">
+            <h2>⚙️ Projection Settings</h2>
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>Starting Amount (Jan 1st)</label>
+                    <input type="number" id="initialAmount" value="900">
+                </div>
+                <div class="input-group">
+                    <label>Biweekly Contribution</label>
+                    <input type="number" id="biweeklyContribution" value="35">
+                </div>
+                <div class="input-group">
+                    <label>Expected Annual Return (%)</label>
+                    <input type="number" id="annualReturn" value="10" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label>Years to Project</label>
+                    <input type="number" id="years" value="20">
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card blue">
+                <div class="metric-header">
+                    <span>💰</span>
+                    <span id="metricYears">Year 20</span>
+                </div>
+                <div class="metric-value" id="finalBalance">$0</div>
+                <div class="metric-label">Projected Balance</div>
+            </div>
+
+            <div class="metric-card green">
+                <div class="metric-header">
+                    <span>📈</span>
+                    <span>Growth</span>
+                </div>
+                <div class="metric-value" id="totalGains">$0</div>
+                <div class="metric-label">Total Gains</div>
+            </div>
+
+            <div class="metric-card purple">
+                <div class="metric-header">
+                    <span>🏦</span>
+                    <span>Saved</span>
+                </div>
+                <div class="metric-value" id="totalContributed">$0</div>
+                <div class="metric-label">Total Contributed</div>
+            </div>
+
+            <div class="metric-card orange">
+                <div class="metric-header">
+                    <span>🎯</span>
+                    <span>ROI</span>
+                </div>
+                <div class="metric-value" id="roiPercent">0%</div>
+                <div class="metric-label">Return on Investment</div>
+            </div>
+        </div>
+
+        <!-- Target Goal Calculator -->
+        <div class="card">
+            <h2>🎯 Real Estate Goal Calculator</h2>
+            <div class="target-calculator">
+                <div class="input-group">
+                    <label>Target Amount (Down Payment)</label>
+                    <input type="number" id="targetAmount" value="30000">
+                </div>
+                <div class="target-result">
+                    <div class="value" id="yearsToTarget">-- years</div>
+                    <div class="label" id="targetLabel">to reach $30,000</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="card">
+            <h2>📊 Growth Projection</h2>
+            <div class="chart-container">
+                <canvas id="growthChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Actual Contribution Tracker -->
+        <div class="card">
+            <h2>📅 Track Actual Contributions</h2>
+            <div class="contribution-tracker">
+                <div class="tracker-summary">
+                    <div class="tracker-summary-item">
+                        <label>Current Account Value</label>
+                        <input type="number" id="currentValue" value="400" class="input-group input">
+                    </div>
+                    <div class="tracker-summary-item">
+                        <label>Total Contributed</label>
+                        <div class="value green" id="totalActualContributions">$0.00</div>
+                    </div>
+                    <div class="tracker-summary-item">
+                        <label>Actual Gains</label>
+                        <div class="value" id="actualGains">$0.00 (0%)</div>
+                    </div>
+                </div>
+
+                <div class="contribution-form">
+                    <div class="input-group">
+                        <label>Date</label>
+                        <input type="date" id="contributionDate">
+                    </div>
+                    <div class="input-group">
+                        <label>Amount</label>
+                        <input type="number" id="contributionAmount" placeholder="0.00" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label>&nbsp;</label>
+                        <button class="btn" onclick="addContribution()">Add Contribution</button>
+                    </div>
+                </div>
+
+                <div class="contribution-list" id="contributionList">
+                    <div class="empty-state">
+                        No contributions tracked yet. Add your first one above!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Milestones -->
+        <div class="card">
+            <h2>🏆 Key Milestones</h2>
+            <div class="milestones-grid" id="milestonesGrid"></div>
+        </div>
+
+        <!-- Tips -->
+        <div class="card tips-card">
+            <h2>💡 Pro Tips for Success</h2>
+            <ul>
+                <li>• <strong>Automate it:</strong> Set up automatic transfers so you never miss a contribution</li>
+                <li>• <strong>Don't panic sell:</strong> Market dips are buying opportunities, not exit signals</li>
+                <li>• <strong>Increase over time:</strong> Every raise = 50% to investments</li>
+                <li>• <strong>Track religiously:</strong> Use this tracker to log every contribution</li>
+                <li>• <strong>Stay the course:</strong> 10% average return assumes you hold through ups and downs</li>
+            </ul>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
